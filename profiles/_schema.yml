@@ -1,0 +1,32 @@
+# Profile schema
+
+# Each institutional profile should contain:
+# - institution.id, institution.name, and source metadata
+# - layout, page-numbering, and front-matter requirements
+
+institution:
+  id: required
+  name: required
+  source:
+    url: required
+    reviewed: required
+
+layout:
+  paper: required
+  margins:
+    top: required
+    bottom: required
+    left: required
+    right: required
+  font: required
+  font_size: required
+  line_spacing: required
+
+page_numbers:
+  front_matter: required
+  main_matter: required
+  first_chapter_page: required
+
+front_matter:
+  order:
+    - required

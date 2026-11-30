@@ -1,39 +1,34 @@
 project:
   type: book
-  output-dir: docs  ## only for GitHub publishing
+  output-dir: docs
 
 book:
   title: "Dissertation"
   author: "I. M. Awesome"
   date: last-modified
   chapters:
-    - index.qmd     ## intro chapter named "index" to facilitate online sharing
+    - index.qmd
     - methods.qmd
     - results.qmd
     - discussion.qmd
     - bibliography.qmd
-  reader-mode: false # A toggle that lets the reader hide the left navigation and right table of contents
-  output-file: "Dissertation"   # produces Dissertation.pdf
+  reader-mode: false
 
 bibliography: references.bib
 
-language: 
+language:
   title-block-published: "Last Updated"
 
 format:
   html:
     theme:
-      light: flatly      ## change to your preference
+      light: flatly
       dark: darkly
-    include-after-body: # adds hypothesis commenting
+    include-after-body:
       text: |
         <script src="https://hypothes.is/embed.js" async></script>
     other-links:
-      - text: Grad Skool format
-        icon: file-earmark-pdf      # or file-pdf, download, etc.
-        href: /Dissertation.pdf
+      - text: "Institution-formatted PDF"
+        icon: file-earmark-pdf
+        href: /build/pdf/Dissertation.pdf
         target: _blank
-  pdf: default
-
-
-

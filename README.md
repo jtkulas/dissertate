@@ -1,31 +1,50 @@
 # dissertate
 
-A Quarto extension for dissertations \& theses, starting with Montclair State University (with plans to extend capability to other Universities)
+A Quarto book and profile-based PDF rendering workflow for dissertations and theses.
 
-UX goal -- maximize html version (advisor and student collaboration) & "hide" grad--school formatting under--the--hood with single .pdf generate button.
-Standard sharable html with interchangeable latex/typst templates for any uni who wants do. Modularized
+## Collaboration and final rendering
 
+The `.qmd` chapters remain shared between collaboration and submission rendering:
 
-# Design feature priorities
+- `quarto preview` renders the HTML collaboration book.
+- `./scripts/render.sh minnesota` renders an institution-formatted PDF.
 
-1. conformity to graduate school format (margins, fonts, etc)
-2. advisor--friendly (note--taking and idea--sharing maximized); check out [these three options](https://quarto.org/docs/reference/projects/websites.html#comments)
+The HTML book is kept separate from institutional PDF presentation. Institute requirements are described by YAML profiles instead of duplicated in chapter content.
 
-   * html version for editing
-   * pdf final for graduate school
+## Repository structure
 
-3. Undecided: Organize by .qmd chapters or one entire .qmd document (Kulas look into benefits and drawbacks for 6/1 @ 7 Eastern) (do other people have examples of one whole .qmd)
-4. Transfer of process to other Universities
-5. Remove all barriers to adoption (Appendicies, whatever else - forecast funky formats and other possible issues)
-6. Entice people to use (educational aspect)
+- `_quarto.yml`: shared Quarto book structure and HTML format
+- `dissertation.yml`: manuscript metadata such as title, degree, department, committee, and front matter
+- `profiles/`: institutional formatting profiles
+- `_quarto-pdf.yml`: shared PDF format configuration
+- `templates/latex/`: institution-specific LaTeX partials
+- `scripts/render.sh`: profile-aware PDF rendering entry point
+- `scripts/validate-profile.py`: basic profile validation
 
-# Execution
+## Minnesota profile
 
-Quarto extension most likely enabled via/constructed with the help of [https://github.com/Jupyter4Science/awesome-quarto-thesis](https://github.com/Jupyter4Science/awesome-quarto-thesis)
+The initial profile is at `profiles/minnesota.yml`. Its official-source reference is:
 
-# Useful links:
+- https://drive.google.com/file/d/1-EFscAFvtZbJXyPkCs4OgPQ6IHrAJjEj/view
 
-* **MSU Doctoral Students Page:** [https://www.montclair.edu/graduate-students/doctoral-students/](https://www.montclair.edu/graduate-students/doctoral-students/)
-* **MSU Doctoral Procedures Manual (Most Recent):** [**https://www.montclair.edu/graduate-students/wp-content/uploads/sites/256/2023/10/DRAFT-5-24-23-Doc-Procedures-Manual-CK-2023-7-4.pdf**](https://www.montclair.edu/graduate-students/wp-content/uploads/sites/256/2023/10/DRAFT-5-24-23-Doc-Procedures-Manual-CK-2023-7-4.pdf)
-* **MSU Dissertation Formatting Guidelines (Most Recent**): [https://www.montclair.edu/graduate-students/wp-content/uploads/sites/256/2022/10/APA-Style-Dissertation-Guidelines\_The-Graduate-School.pdf](https://www.montclair.edu/graduate-students/wp-content/uploads/sites/256/2022/10/APA-Style-Dissertation-Guidelines_The-Graduate-School.pdf) 
+The source should be rechecked whenever the profile is used or maintained. This repository does not yet claim that an output has been approved by the University of Minnesota.
 
+## Adding another university
+
+1. Obtain the current official graduate-school formatting guide.
+2. Copy `profiles/minnesota.yml` to `profiles/<institution>.yml`.
+3. Record the official source URL and review date.
+4. Update layout, page numbering, and front-matter settings.
+5. Add institution-specific LaTeX partials when a profile needs structure beyond the shared YAML settings.
+6. Run `python3 scripts/validate-profile.py` and `./scripts/render.sh <institution>`.
+
+## Requirements
+
+- Quarto
+- A working PDF/LaTeX installation
+- Python 3 and PyYAML for profile validation
+
+## Useful links
+
+- MSU doctoral students: https://montclair.edu/graduate-students/doctoral-students/
+- Quarto thesis examples: https://github.com/Jupyter4Science/awesome-quarto-thesis

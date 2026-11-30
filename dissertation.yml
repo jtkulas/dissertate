@@ -1,0 +1,14 @@
+title: "Dissertation"
+author: "I. M. Awesome"
+degree: "Doctor of Philosophy"
+department: "Department of Psychology"
+university: "University of Minnesota"
+semester: "Spring"
+year: 2026
+committee:
+  - name: "Advisor Name"
+    role: "Chair"
+  - name: "Committee Member"
+    role: "Member"
+abstract: "abstract.qmd"
+acknowledgments: "acknowledgments.qmd"

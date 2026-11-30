@@ -1,0 +1,33 @@
+institution:
+  id: minnesota
+  name: "University of Minnesota"
+  source:
+    url: "https://drive.google.com/file/d/1-EFscAFvtZbJXyPkCs4OgPQ6IHrAJjEj/view"
+    reviewed: "2026-11-30"
+
+layout:
+  paper: letter
+  margins:
+    top: "1in"
+    bottom: "1in"
+    left: "1.5in"
+    right: "1in"
+  font: "Times New Roman"
+  font_size: "12pt"
+  line_spacing: 2
+  paragraph_indent: "0.5in"
+
+page_numbers:
+  front_matter: roman
+  main_matter: arabic
+  first_chapter_page: 1
+
+front_matter:
+  order:
+    - title_page
+    - approval_page
+    - abstract
+    - acknowledgments
+    - table_of_contents
+    - list_of_tables
+    - list_of_figures

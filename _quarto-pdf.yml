@@ -1,0 +1,31 @@
+---
+format:
+  pdf:
+    documentclass: book
+    classoption:
+      - openright
+    papersize: letter
+    fontsize: 12pt
+    geometry:
+      - top=1in
+      - bottom=1in
+      - left=1.5in
+      - right=1in
+    toc: true
+    number-sections: true
+    linestretch: 2
+    include-in-header:
+      text: |
+        \usepackage{setspace}
+        \setlength{\parindent}{0.5in}
+        \usepackage{newtxtext,newtxmath}
+        \makeatletter
+        \def\ps@plain{%
+          \let\@mkboth\@gobbletwo
+          \let\@oddhead\@empty
+          \def\@oddfoot{\hfil\thepage\hfil}%
+          \let\@evenhead\@empty
+          \let\@evenfoot\@oddfoot
+        }
+        \makeatother
+---
